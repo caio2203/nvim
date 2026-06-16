@@ -86,5 +86,12 @@ require("lazy").setup({
   { "folke/tokyonight.nvim" },
   { "catppuccin/nvim", name = "catppuccin" },
   { "rebelot/kanagawa.nvim" },
-  { "EdenEast/nightfox.nvim" },
+  {
+    "EdenEast/nightfox.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("plugins.themes")
+    end,
+  },
 })

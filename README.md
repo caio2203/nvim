@@ -82,11 +82,12 @@ O `mason.nvim` gerencia a instalação dos servidores de linguagem, mas você po
 
 #### **Adicionar um Novo Servidor**
 
-Edite o arquivo `lua/plugins/lsp.lua` e adicione o `setup` do servidor desejado.
+Edite o arquivo `lua/plugins/lsp.lua` (API `vim.lsp.config` do Neovim 0.11+) e habilite o servidor desejado.
 
 ```lua
 -- Exemplo: TypeScript
-lspconfig.ts_ls.setup({})
+vim.lsp.config("ts_ls", {})
+vim.lsp.enable("ts_ls")
 ```
 
 #### **Configuração Avançada**
@@ -99,12 +100,23 @@ Você pode criar configurações específicas para cada linguagem, como ambiente
 
 #### **Trocar o Tema Padrão**
 
-Edite `lua/plugins/themes.lua` para escolher o seu tema favorito.
+Edite `lua/plugins/themes.lua` e altere o nome em `vim.cmd.colorscheme(...)`. A mudança vale após reiniciar o Neovim.
 
 ```lua
 -- Exemplo para o tema TokyoNight
 vim.cmd.colorscheme("tokyonight-night")
 ```
+
+**Temas disponíveis** (plugins já instalados):
+
+| Plugin | Variantes |
+| :--- | :--- |
+| **Nightfox** | `nightfox`, `dayfox`, `dawnfox`, `duskfox`, `nordfox`, `terafox`, `carbonfox` |
+| **TokyoNight** | `tokyonight`, `tokyonight-night`, `tokyonight-storm`, `tokyonight-day`, `tokyonight-moon` |
+| **Catppuccin** | `catppuccin`, `catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, `catppuccin-mocha` |
+| **Kanagawa** | `kanagawa-wave`, `kanagawa-dragon`, `kanagawa-lotus` |
+
+> Para testar temas rapidamente sem editar nada, use `<Leader>th` (Telescope colorscheme). A troca é temporária — só vale na sessão atual.
 
 #### **Customizar a Statusline**
 
