@@ -8,10 +8,7 @@ if not luasnip_status then
   return
 end
 
--- Chama o arquivo 'keymaps' e executa a função que contém os atalhos
--- Isso garante que a variável 'cmp' está disponível
 local keymaps = require("core.keymaps")
-keymaps.setup_cmp_keymaps(cmp, luasnip)
 
 -- Configuração do nvim-cmp
 cmp.setup({
@@ -21,7 +18,11 @@ cmp.setup({
     end,
   },
 
+  -- Atalhos ficam em core/keymaps.lua (M.cmp_mappings)
+  mapping = keymaps.cmp_mappings(cmp, luasnip),
+
   sources = cmp.config.sources({
+    { name = "luasnip" },
     { name = "nvim_lsp" },
     { name = "buffer" },
     { name = "path" },

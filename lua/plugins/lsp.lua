@@ -1,6 +1,12 @@
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-require("mason").setup()
+require("mason").setup({
+  -- "lua:mason-custom" vem primeiro: sobrescreve pacotes quebrados do registro oficial (ex.: jdtls)
+  registries = {
+    "lua:mason-custom",
+    "github:mason-org/mason-registry",
+  },
+})
 require("mason-lspconfig").setup({
   ensure_installed = {
     "lua_ls",
@@ -25,3 +31,10 @@ vim.lsp.config("lua_ls", {
 })
 
 vim.lsp.enable({ "lua_ls", "ts_ls", "pyright", "jdtls", "clangd", "bashls" })
+
+-- Keymaps do LSP só nos buffers com servidor ativo (evita conflito em buffers sem LSP)
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(ev)
+    require("core.keymaps").setup_lsp_keymaps(ev.buf)
+  end,
+})

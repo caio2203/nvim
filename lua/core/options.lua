@@ -20,11 +20,13 @@ opt.hlsearch = true
 opt.incsearch = true
 
 -- Indentação
-opt.tabstop = 2
-opt.softtabstop = 2
-opt.shiftwidth = 2
+-- Igual ao padrão do VS Code: 4 espaços, Tab insere espaços
+opt.tabstop = 4
+opt.softtabstop = 4
+opt.shiftwidth = 4
 opt.expandtab = true
 opt.smartindent = true
+opt.smarttab = true
 
 -- Splits
 opt.splitright = true
