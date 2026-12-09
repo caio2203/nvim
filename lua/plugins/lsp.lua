@@ -30,7 +30,30 @@ vim.lsp.config("lua_ls", {
   },
 })
 
-vim.lsp.enable({ "lua_ls", "ts_ls", "pyright", "jdtls", "clangd", "bashls" })
+-- TypeScript 7+ (nativo) não traz tsserver.js: nesses projetos usa o LSP do próprio tsc (config tsgo) no lugar do ts_ls
+local function ts_native(root)
+  local ts = vim.fs.joinpath(root, "node_modules/typescript")
+  return vim.uv.fs_stat(ts .. "/bin/tsc") ~= nil and vim.uv.fs_stat(ts .. "/lib/tsserver.js") == nil
+end
+
+local function root_if(name, want_native)
+  local default = vim.lsp.config[name].root_dir
+  return function(bufnr, on_dir)
+    default(bufnr, function(root)
+      if ts_native(root) == want_native then on_dir(root) end
+    end)
+  end
+end
+
+vim.lsp.config("ts_ls", { root_dir = root_if("ts_ls", false) })
+vim.lsp.config("tsgo", {
+  root_dir = root_if("tsgo", true),
+  cmd = function(dispatchers, config)
+    return vim.lsp.rpc.start({ vim.fs.joinpath(config.root_dir, "node_modules/.bin/tsc"), "--lsp", "--stdio" }, dispatchers)
+  end,
+})
+
+vim.lsp.enable({ "lua_ls", "ts_ls", "tsgo", "pyright", "jdtls", "clangd", "bashls" })
 
 -- Keymaps do LSP só nos buffers com servidor ativo (evita conflito em buffers sem LSP)
 vim.api.nvim_create_autocmd("LspAttach", {
