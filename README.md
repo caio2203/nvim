@@ -11,6 +11,7 @@ Uma configuração limpa e focada no Neovim, com apenas o essencial para um ambi
   * **Treesitter:** Destaque de sintaxe inteligente e eficiente.
   * **Terminal Integrado:** Abra e feche um terminal rapidamente dentro do editor com o **ToggleTerm**.
   * **Múltiplos Temas:** Suporte para temas populares como **TokyoNight**, **Catppuccin**, **Kanagawa** e **Nightfox**.
+  * **Tema `system6` (padrão):** preto e branco no estilo Macintosh System 6, com seleção invertida e as mesmas cores do terminal. Lê as cores de `~/dotfiles/theme/palette.env` (ou usa valores embutidos se o arquivo não existir); está em `colors/system6.lua`, com o tema do lualine em `lua/lualine/themes/system6.lua`. O `carbonfox` e os outros continuam disponíveis em `<Leader>th`.
   * **Statusline:** Uma barra de status elegante e personalizável com o **Lualine**.
 
 -----
