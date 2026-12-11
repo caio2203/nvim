@@ -7,7 +7,7 @@ end
 lualine.setup({
   options = {
     -- Escolha um tema. 'auto' usa o tema do seu Neovim, ou escolha um como 'dracula', 'gruvbox', 'tokyonight'.
-    theme = "auto",
+    theme = "system6", -- lua/lualine/themes/system6.lua (antes: "auto")
     -- Adicione bordas para separar os componentes.
     component_separators = { left = "", right = "" },
     -- Configura o modo de exibição, 'diff' mostra a contagem de linhas adicionadas/removidas
